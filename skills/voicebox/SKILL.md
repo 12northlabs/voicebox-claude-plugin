@@ -5,7 +5,7 @@ description: Speak text aloud, make voice-overs or narration, and transcribe aud
 
 # Using Voicebox
 
-Voicebox is a self-hosted text-to-speech and transcription server. Its MCP tools are `list_voices`, `speak`, `transcribe`, `gpu_status` and `unload_voice_engines`. The server shares one GPU with a large language model, so it can refuse work while that model is loaded.
+Voicebox is a self-hosted text-to-speech and transcription server. Its MCP tools are `list_voices`, `speak`, `transcribe`, `gpu_status` and `unload_voice_engines`. The server's voice engines share one GPU with resident language models, and both stay loaded together.
 
 ## Workflow
 
@@ -82,9 +82,9 @@ A profile with `has_personality: true` can rewrite text in character through a s
 
 ## Sharing the GPU
 
-`speak` and `transcribe` refuse while the server's large language model is loaded, and the error says so. Do not retry in a loop. Tell the user that the voice engines are waiting for the GPU and that the language model must be unloaded first; only the server's owner can do that.
+The voice engines and the server's language models stay loaded at the same time. A loaded language model does not block `speak` or `transcribe`, so never ask the user to unload one.
 
-When you finish a batch of speech work, call `unload_voice_engines` so the GPU is free for the language model. `gpu_status` shows which voice engines and language models hold memory now.
+Keep the voice engine loaded until the whole job is done. Unloading between parts of one job makes the next call load the engine again, which adds time. When the job is finished, call `unload_voice_engines` to return the memory. `gpu_status` shows which voice engines and language models hold memory now.
 
 One generation runs at a time. Make `speak` calls one after another, never in parallel.
 

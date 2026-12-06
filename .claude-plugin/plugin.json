@@ -1,6 +1,6 @@
 {
   "name": "voicebox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Text-to-speech and transcription through a self-hosted Voicebox server, with a skill that picks the right engine and voice and writes text for it.",
   "author": { "name": "12northlabs" },
   "license": "MIT",

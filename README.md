@@ -21,7 +21,7 @@ Claude Code asks for the access key when the plugin is enabled and keeps it in y
 | `speak` | Speaks text in a voice and returns an MP3 or WAV download link that works for 24 hours. |
 | `transcribe` | Transcribes base64-encoded audio, up to 10 MB, with Whisper. |
 | `gpu_status` | Shows which voice engines and language models hold GPU memory. |
-| `unload_voice_engines` | Frees the GPU after a batch of speech work. |
+| `unload_voice_engines` | Frees the voice engines' GPU memory when a speech job is finished. |
 
 Voice cloning is not available through the plugin.
 
